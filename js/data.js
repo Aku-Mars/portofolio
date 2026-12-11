@@ -14,12 +14,12 @@
       en: 'B.Eng Informatics Engineering · University of Lampung (Cum Laude)'
     },
     headline: {
-      id: 'Merancang infrastruktur cloud tangguh dan sistem web presisi.',
-      en: 'Architecting resilient cloud systems and precision web platforms.'
+      id: 'Halo, saya Muhamad Arifin Syam.',
+      en: "Hi, I'm Muhamad Arifin Syam."
     },
     subtext: {
-      id: 'Membangun layanan web end-to-end, pertahanan server Linux VPS, serta pipeline otomasi yang stabil di lingkungan produksi.',
-      en: 'Building end-to-end web services, hardened Linux VPS infrastructure, and production-grade automation pipelines.'
+      id: 'Lulusan Teknik Informatika Universitas Lampung (Cum Laude) yang berfokus pada infrastruktur cloud, administrasi server Linux, keamanan jaringan, dan pengembangan web modern.',
+      en: 'Informatics Engineering graduate from the University of Lampung (Cum Laude), focusing on cloud infrastructure, Linux server administration, network security, and modern web development.'
     },
     location: 'Indonesia (UTC+7)',
     email: 'muhamadarifinsyam@gmail.com',
@@ -28,9 +28,9 @@
     linkedinCertsUrl: 'https://www.linkedin.com/in/muhamad-arifin-syam/details/certifications/',
     metrics: [
       { value: '3.74', label: { id: 'IPK Cum Laude', en: 'Cum Laude GPA' } },
-      { value: '100+', label: { id: 'Mentee Cloud', en: 'Cloud Mentees' } },
-      { value: '87+', label: { id: 'Badge GCP', en: 'GCP Badges' } },
-      { value: '9+', label: { id: 'Sistem Aktif', en: 'Live Systems' } }
+      { value: '3+', label: { id: 'Tahun Pengalaman', en: 'Years Experience' } },
+      { value: 'Cloud & Web', label: { id: 'Fokus Utama', en: 'Core Focus' } },
+      { value: 'UTC+7', label: { id: 'Berbasis Indonesia', en: 'Based in Indonesia' } }
     ],
     socials: [
       { id: 'linkedin', label: 'LinkedIn', handle: { id: 'Profil Resmi', en: 'Official Profile' }, url: 'https://www.linkedin.com/in/muhamad-arifin-syam' },
@@ -495,6 +495,90 @@
         id: 'Penguasaan arsitektur pemrograman Python 3: algoritma, struktur data, pemrograman berorientasi objek (OOP), modul, generator, dan manajemen berkas.',
         en: 'Comprehensive Python 3 software engineering covering algorithms, data structures, OOP architecture, modules, generators, and file processing.'
       }
+    }
+  ],
+
+  cliCertificates: [
+    {
+      num: '01',
+      code: 'CISCO',
+      title: {
+        id: 'CCNA: Enterprise Networking, Security, and Automation',
+        en: 'CCNA: Enterprise Networking, Security, and Automation'
+      },
+      date: { id: '08 Juli 2025', en: '08 Jul 2025' }
+    },
+    {
+      num: '02',
+      code: 'BACKEND',
+      title: {
+        id: 'Belajar Back-End Pemula dengan JavaScript (Dicoding)',
+        en: 'Back-End Development Fundamentals with JavaScript (Dicoding)'
+      },
+      date: { id: '2025', en: '2025' }
+    },
+    {
+      num: '03',
+      code: 'GEN-AI',
+      title: {
+        id: 'Belajar Penggunaan Generative AI (Dicoding)',
+        en: 'Applied Generative AI Fundamentals (Dicoding)'
+      },
+      date: { id: '2025', en: '2025' }
+    },
+    {
+      num: '04',
+      code: 'AI-PROD',
+      title: {
+        id: 'AI Praktis untuk Produktivitas (Dicoding)',
+        en: 'Practical AI for Productivity (Dicoding)'
+      },
+      date: { id: '2025', en: '2025' }
+    },
+    {
+      num: '05',
+      code: 'GCP-ML',
+      title: {
+        id: 'Penerapan Machine Learning dengan Google Cloud',
+        en: 'Applied Machine Learning on Google Cloud'
+      },
+      date: { id: '04 Desember 2024', en: '04 Dec 2024' }
+    },
+    {
+      num: '06',
+      code: 'GCP',
+      title: {
+        id: 'Menjadi Google Cloud Engineer',
+        en: 'Becoming a Google Cloud Engineer'
+      },
+      date: { id: '16 November 2024', en: '16 Nov 2024' }
+    },
+    {
+      num: '07',
+      code: 'CISCO',
+      title: {
+        id: 'CCNAv7: Introduction to Networks',
+        en: 'CCNAv7: Introduction to Networks'
+      },
+      date: { id: '2024', en: '2024' }
+    },
+    {
+      num: '08',
+      code: 'PYTHON',
+      title: {
+        id: 'PCAP: Programming Essentials in Python',
+        en: 'PCAP: Programming Essentials in Python'
+      },
+      date: { id: '19 September 2023', en: '19 Sep 2023' }
+    },
+    {
+      num: '09',
+      code: 'AWS',
+      title: {
+        id: 'Cloud Practitioner Essentials (AWS Cloud)',
+        en: 'Cloud Practitioner Essentials (AWS Cloud)'
+      },
+      date: { id: '2023', en: '2023' }
     }
   ],
 

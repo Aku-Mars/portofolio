@@ -29,7 +29,7 @@ window.MarsTerminal = (function () {
         { type: 'cmd', cmd: 'ls projects', desc: isId ? 'Tampilkan seluruh 9 proyek produksi' : 'List all 9 production projects' },
         { type: 'cmd', cmd: 'cat <id>', desc: isId ? 'Detail & dampak proyek (mis. cat flowra)' : 'Inspect project & impact (e.g. cat flowra)' },
         { type: 'cmd', cmd: 'open <id>', desc: isId ? 'Buka modal studi kasus proyek' : 'Open project case-study modal' },
-        { type: 'cmd', cmd: 'certs', desc: isId ? 'Lihat 4 sertifikasi pilihan terverifikasi' : 'List 4 featured verified certifications' },
+        { type: 'cmd', cmd: 'certs', desc: isId ? 'Lihat seluruh daftar sertifikasi terverifikasi' : 'List all verified certifications' },
         { type: 'cmd', cmd: 'stack', desc: isId ? 'Ringkasan ekosistem teknis utama' : 'Print core technical ecosystem' },
         { type: 'cmd', cmd: 'goto <sec>', desc: 'home | experience | projects | certs | stack | contact' },
         { type: 'cmd', cmd: 'lang <id|en>', desc: isId ? 'Ganti bahasa antarmuka' : 'Switch interface language' },
@@ -112,25 +112,26 @@ window.MarsTerminal = (function () {
     }
 
     if (root === 'certs' || root === 'certificates') {
+      const allCerts = D.cliCertificates || D.certificates;
       const shortLabels = { 'ccna-ensa': 'CISCO', 'gcp-engineer': 'GCP', 'gcp-ml': 'GCP-ML', 'pcap-python': 'PYTHON' };
       return [
         {
           type: 'section',
-          title: isId ? 'SERTIFIKAT UNGGULAN' : 'FEATURED CERTIFICATES',
-          meta: isId ? 'Terverifikasi' : 'Verified'
+          title: isId ? 'SEMUA SERTIFIKAT' : 'ALL CERTIFICATES',
+          meta: isId ? `${allCerts.length} Terverifikasi` : `${allCerts.length} Verified`
         },
-        ...D.certificates.map(c => ({
+        ...allCerts.map(c => ({
           type: 'item',
           badge: c.num,
-          id: shortLabels[c.id] || c.num,
+          id: c.code || shortLabels[c.id] || c.num,
           title: c.title[lang],
           tag: c.date[lang]
         })),
         {
           type: 'muted',
           text: isId
-            ? 'Tip: ketik "goto certs" untuk melihat pratinjau penuh & tautan LinkedIn.'
-            : 'Tip: run "goto certs" to preview certificates & LinkedIn credentials.'
+            ? 'Tip: ketik "goto certs" untuk melihat 4 pratinjau sertifikat pilihan & tautan LinkedIn.'
+            : 'Tip: run "goto certs" to preview featured certificates & LinkedIn credentials.'
         }
       ];
     }

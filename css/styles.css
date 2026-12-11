@@ -1655,7 +1655,7 @@ body.app-body {
   transform: translateY(0) scale(1);
 }
 
-.cli-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+.cli-card { padding: 0; height: min(560px, 84dvh); overflow: hidden; display: flex; flex-direction: column; }
 
 .modal-head, .cli-head {
   display: flex;
@@ -1705,8 +1705,8 @@ body.app-body {
 
 .cli-output {
   padding: 1rem 1.15rem;
-  min-height: 240px;
-  max-height: 380px;
+  flex: 1;
+  min-height: 0;
   overflow-y: auto;
   font-size: 0.8rem;
   display: flex;
