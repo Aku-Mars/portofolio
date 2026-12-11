@@ -1130,8 +1130,8 @@
           const dist = Math.hypot(a.x - b.x, a.y - b.y);
           if (dist < linkDist) {
             const strength = 1 - dist / linkDist;
-            ctx.strokeStyle = `rgba(199, 169, 113, ${(strength * 0.28).toFixed(3)})`;
-            ctx.lineWidth = 0.8 + strength * 0.5;
+            ctx.strokeStyle = `rgba(199, 169, 113, ${(strength * 0.20).toFixed(3)})`;
+            ctx.lineWidth = 0.75 + strength * 0.45;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
@@ -1145,8 +1145,8 @@
 
         if (md < mouseDist) {
           const ms = 1 - md / mouseDist;
-          ctx.strokeStyle = `rgba(199, 169, 113, ${(ms * 0.52).toFixed(3)})`;
-          ctx.lineWidth = 1.15;
+          ctx.strokeStyle = `rgba(199, 169, 113, ${(ms * 0.36).toFixed(3)})`;
+          ctx.lineWidth = 1.05;
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(mx, my);
@@ -1165,9 +1165,9 @@
         const px = p.from.x + (p.to.x - p.from.x) * p.t;
         const py = p.from.y + (p.to.y - p.from.y) * p.t;
         const fade = Math.sin(p.t * Math.PI);
-        ctx.fillStyle = `rgba(242, 239, 233, ${(fade * 0.85).toFixed(3)})`;
+        ctx.fillStyle = `rgba(242, 239, 233, ${(fade * 0.60).toFixed(3)})`;
         ctx.beginPath();
-        ctx.arc(px, py, 2.1, 0, Math.PI * 2);
+        ctx.arc(px, py, 1.9, 0, Math.PI * 2);
         ctx.fill();
       }
 
@@ -1175,12 +1175,12 @@
         const a = pts[i];
         const pulse = 1 + Math.sin(time * 2.2 + a.phase) * 0.22;
         if (a.isHub) {
-          ctx.fillStyle = 'rgba(199, 169, 113, 0.20)';
+          ctx.fillStyle = 'rgba(199, 169, 113, 0.13)';
           ctx.beginPath();
-          ctx.arc(a.x, a.y, a.r * 2.5 * pulse, 0, Math.PI * 2);
+          ctx.arc(a.x, a.y, a.r * 2.4 * pulse, 0, Math.PI * 2);
           ctx.fill();
         }
-        ctx.fillStyle = a.isHub ? 'rgba(242, 239, 233, 0.78)' : 'rgba(199, 169, 113, 0.76)';
+        ctx.fillStyle = a.isHub ? 'rgba(242, 239, 233, 0.54)' : 'rgba(199, 169, 113, 0.52)';
         ctx.beginPath();
         ctx.arc(a.x, a.y, a.r * pulse, 0, Math.PI * 2);
         ctx.fill();

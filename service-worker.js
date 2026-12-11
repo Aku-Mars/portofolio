@@ -1,11 +1,11 @@
-const CACHE_NAME = 'portfolio-cache-v43';
+const CACHE_NAME = 'portfolio-cache-v44';
 const PRECACHE_URLS = [
   '/portofolio/',
   '/portofolio/index.html',
-  '/portofolio/css/styles.css?v=5',
+  '/portofolio/css/styles.css?v=6',
   '/portofolio/js/data.js?v=5',
   '/portofolio/js/terminal.js?v=5',
-  '/portofolio/js/app.js?v=5',
+  '/portofolio/js/app.js?v=6',
   '/portofolio/site.webmanifest?v=5',
   '/portofolio/favicon.ico?v=5',
   '/portofolio/apple-touch-icon.png?v=5',
