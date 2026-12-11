@@ -53,7 +53,7 @@
       filters: { featured: 'Unggulan', all: 'Semua (9)', cloud: 'Cloud & Security', web: 'Web', automation: 'Otomasi' },
       certKicker: '04 / KREDENSIAL TERVERIFIKASI',
       certTitle: 'Sertifikat Pilihan',
-      certSub: 'Empat sertifikasi kompetensi teknis utama. Pilih item di kiri untuk melihat pratinjau penuh.',
+      certSub: 'Sertifikasi kompetensi teknis terverifikasi di bidang infrastruktur cloud, jaringan, dan rekayasa perangkat lunak. Pilih item di kiri untuk melihat pratinjau penuh.',
       certZoom: 'Perbesar',
       certVerify: 'Verifikasi',
       certMoreTitle: 'Lihat Seluruh Sertifikat di LinkedIn',
@@ -116,7 +116,7 @@
       filters: { featured: 'Featured', all: 'All (9)', cloud: 'Cloud & Security', web: 'Web', automation: 'Automation' },
       certKicker: '04 / VERIFIED CREDENTIALS',
       certTitle: 'Featured Certificates',
-      certSub: 'Four flagship technical competency certifications. Select an entry on the left to inspect the full credential.',
+      certSub: 'Selected verified technical competency certifications across cloud infrastructure, networking, and software engineering. Choose an entry on the left to inspect the full credential.',
       certZoom: 'Zoom',
       certVerify: 'Verify',
       certMoreTitle: 'View All Credentials on LinkedIn',
@@ -490,10 +490,6 @@
             <h1 class="hero-title">${esc(p.headline[lang])}</h1>
             <p class="hero-sub">${esc(p.subtext[lang])}</p>
             <div class="hero-metrics-strip">${metricsHtml}</div>
-            <div class="btn-row">
-              <button type="button" class="btn-primary" data-scroll-to="experience">${esc(tr.ctaPrimary)}</button>
-              <button type="button" class="btn-secondary" data-open-cli="1">${svgIcon('terminal', 15)} <span>${esc(tr.ctaCli)}</span></button>
-            </div>
           </div>
 
           <figure class="hero-portrait-card reveal is-visible">
@@ -505,7 +501,7 @@
                 <strong>${esc(p.name)}</strong>
                 <span class="mono">${esc(p.location)}</span>
               </div>
-              <img src="${ASSET_BASE}/img/brand-squircle.png?v=5" alt="" class="portrait-badge-logo" width="30" height="30">
+              <img src="${ASSET_BASE}/img/brand-squircle.png?v=7" alt="" class="portrait-badge-logo" width="30" height="30">
             </figcaption>
           </figure>
         </div>
@@ -663,7 +659,7 @@
 
       <footer class="site-footer">
         <div class="footer-brand">
-          <img src="${ASSET_BASE}/img/brand-squircle.png?v=5" alt="" width="24" height="24" class="footer-logo">
+          <img src="${ASSET_BASE}/img/brand-squircle.png?v=7" alt="" width="24" height="24" class="footer-logo">
           <span class="mono">${esc(tr.footerText)}</span>
         </div>
         <button type="button" class="btn-secondary footer-top-btn" data-scroll-to="home">
@@ -866,7 +862,7 @@
     });
   }
 
-  /* Modals & Drawer */
+  /* Modals & Drawer (Smooth unhurried pop-up choreography) */
   function openProjectModal(id) {
     const proj = D.projects.find(p => p.id === id);
     if (!proj) return;
@@ -894,6 +890,7 @@
     const m = document.getElementById('detailModal');
     m.hidden = false;
     m.setAttribute('aria-hidden', 'false');
+    requestAnimationFrame(() => m.classList.add('is-open'));
   }
 
   function openCertModal(idx) {
@@ -917,12 +914,17 @@
     const m = document.getElementById('detailModal');
     m.hidden = false;
     m.setAttribute('aria-hidden', 'false');
+    requestAnimationFrame(() => m.classList.add('is-open'));
   }
 
   function closeDetailModal() {
     const m = document.getElementById('detailModal');
-    m.hidden = true;
+    if (m.hidden) return;
+    m.classList.remove('is-open');
     m.setAttribute('aria-hidden', 'true');
+    setTimeout(() => {
+      if (!m.classList.contains('is-open')) m.hidden = true;
+    }, 320);
   }
 
   function openDrawer() {
@@ -1052,6 +1054,7 @@
     const m = document.getElementById('cliModal');
     m.hidden = false;
     m.setAttribute('aria-hidden', 'false');
+    requestAnimationFrame(() => m.classList.add('is-open'));
     const out = document.getElementById('cliOutput');
     if (out && out.children.length === 0) {
       const tr = t();
@@ -1059,14 +1062,18 @@
       out.insertAdjacentHTML('beforeend', renderCliEntry({ type: 'kv', key: 'Host', val: tr.heroShellHostVal, accent: 'ok' }, true));
       out.insertAdjacentHTML('beforeend', renderCliEntry({ type: 'muted', text: tr.modalShellHint }, true));
     }
-    setTimeout(() => document.getElementById('cliInput')?.focus(), 40);
+    setTimeout(() => document.getElementById('cliInput')?.focus(), 140);
   }
 
   function closeCliModal() {
     modalRunToken++;
     const m = document.getElementById('cliModal');
-    m.hidden = true;
+    if (m.hidden) return;
+    m.classList.remove('is-open');
     m.setAttribute('aria-hidden', 'true');
+    setTimeout(() => {
+      if (!m.classList.contains('is-open')) m.hidden = true;
+    }, 320);
   }
 
   /* Lively Kinetic Constellation Network Background */

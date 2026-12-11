@@ -117,7 +117,7 @@ window.MarsTerminal = (function () {
         {
           type: 'section',
           title: isId ? 'SERTIFIKAT UNGGULAN' : 'FEATURED CERTIFICATES',
-          meta: isId ? '4 Pilihan · Terverifikasi' : 'Top 4 · Verified'
+          meta: isId ? 'Terverifikasi' : 'Verified'
         },
         ...D.certificates.map(c => ({
           type: 'item',
