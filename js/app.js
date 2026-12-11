@@ -424,12 +424,15 @@
     if (!mount) return;
 
     const heroLogsHtml = getHeroShellEntries().map(e => renderCliEntry(e, false)).join('');
-    const metricsHtml = p.metrics.map(m => `
+    const metricsHtml = p.metrics.map(m => {
+      const valText = typeof m.value === 'object' ? m.value[lang] : m.value;
+      return `
       <div class="hero-metric">
-        <strong class="hero-metric-val">${esc(m.value)}</strong>
+        <strong class="hero-metric-val">${esc(valText)}</strong>
         <span class="mono hero-metric-lbl">${esc(m.label[lang])}</span>
       </div>
-    `).join('');
+    `;
+    }).join('');
 
     const filterKeys = ['featured', 'all', 'cloud', 'web', 'automation'];
     const filtersHtml = filterKeys.map(k => `
