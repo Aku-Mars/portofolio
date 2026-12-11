@@ -424,6 +424,12 @@
     if (!mount) return;
 
     const heroLogsHtml = getHeroShellEntries().map(e => renderCliEntry(e, false)).join('');
+    const metricsHtml = p.metrics.map(m => `
+      <div class="hero-metric">
+        <strong class="hero-metric-val">${esc(m.value)}</strong>
+        <span class="mono hero-metric-lbl">${esc(m.label[lang])}</span>
+      </div>
+    `).join('');
 
     const filterKeys = ['featured', 'all', 'cloud', 'web', 'automation'];
     const filtersHtml = filterKeys.map(k => `
@@ -483,6 +489,7 @@
             </div>
             <h1 class="hero-title">${esc(p.headline[lang])}</h1>
             <p class="hero-sub">${esc(p.subtext[lang])}</p>
+            <div class="hero-metrics-strip">${metricsHtml}</div>
           </div>
 
           <figure class="hero-portrait-card reveal is-visible">

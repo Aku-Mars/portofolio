@@ -28,7 +28,7 @@
     linkedinCertsUrl: 'https://www.linkedin.com/in/muhamad-arifin-syam/details/certifications/',
     metrics: [
       { value: '3.74', label: { id: 'IPK Cum Laude', en: 'Cum Laude GPA' } },
-      { value: '3+', label: { id: 'Tahun Pengalaman', en: 'Years Experience' } },
+      { value: 'S1', label: { id: 'Teknik Informatika', en: 'Informatics Eng.' } },
       { value: 'Cloud & Web', label: { id: 'Fokus Utama', en: 'Core Focus' } },
       { value: 'UTC+7', label: { id: 'Berbasis Indonesia', en: 'Based in Indonesia' } }
     ],
