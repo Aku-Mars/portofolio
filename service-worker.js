@@ -1,61 +1,57 @@
-const CACHE_NAME = 'portfolio-cache-v42';
-const ASSETS = [
+const CACHE_NAME = 'portfolio-cache-v43';
+const PRECACHE_URLS = [
   '/portofolio/',
   '/portofolio/index.html',
-  '/portofolio/manifest.json',
-  '/portofolio/favicon.ico',
-  '/portofolio/img/icon.png',
-  '/portofolio/img/ico.png',
-  '/portofolio/img/Mars.jpg',
-  '/portofolio/img/flowra.png'
+  '/portofolio/css/styles.css?v=5',
+  '/portofolio/js/data.js?v=5',
+  '/portofolio/js/terminal.js?v=5',
+  '/portofolio/js/app.js?v=5',
+  '/portofolio/site.webmanifest?v=5',
+  '/portofolio/favicon.ico?v=5',
+  '/portofolio/apple-touch-icon.png?v=5',
+  '/portofolio/img/brand-squircle.png?v=5',
+  '/portofolio/img/mars-portrait.webp?v=5',
+  '/portofolio/img/certs/cert-ccna.webp',
+  '/portofolio/img/certs/cert-gcp-engineer.webp',
+  '/portofolio/img/certs/cert-gcp-ml.webp',
+  '/portofolio/img/certs/cert-pcap-python.webp'
 ];
 
-// Install Event
 self.addEventListener('install', (e) => {
   e.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(ASSETS);
-    }).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_URLS)).then(() => self.skipWaiting())
   );
 });
 
-// Activate Event
 self.addEventListener('activate', (e) => {
   e.waitUntil(
-    caches.keys().then((keys) => {
-      return Promise.all(
-        keys.map((key) => {
-          if (key !== CACHE_NAME) {
-            return caches.delete(key);
-          }
-        })
-      );
-    }).then(() => self.clients.claim())
+    caches.keys().then((keys) => Promise.all(
+      keys.map((key) => (key !== CACHE_NAME ? caches.delete(key) : null))
+    )).then(() => self.clients.claim())
   );
 });
 
-// Fetch Event
 self.addEventListener('fetch', (e) => {
-  // Ignore non-GET requests or requests to Firebase/External CDN
   if (e.request.method !== 'GET' || !e.request.url.startsWith(self.location.origin)) {
     return;
   }
 
   const url = new URL(e.request.url);
-  const isHtmlOrPdf = e.request.mode === 'navigate' || 
-                      url.pathname.endsWith('.html') || 
-                      url.pathname.endsWith('.pdf') || 
-                      url.pathname === '/portofolio/' ||
-                      url.pathname === '/portofolio';
+  const isNetworkFirst = e.request.mode === 'navigate' ||
+    url.pathname.endsWith('.html') ||
+    url.pathname.endsWith('.pdf') ||
+    url.pathname.endsWith('.js') ||
+    url.pathname.endsWith('.css') ||
+    url.pathname === '/portofolio/' ||
+    url.pathname === '/portofolio';
 
-  // Network-First for HTML and PDF documents (ensures immediate updates while maintaining offline fallback)
-  if (isHtmlOrPdf) {
+  if (isNetworkFirst) {
     e.respondWith(
       fetch(e.request)
         .then((networkResponse) => {
           if (networkResponse.status === 200) {
-            const responseClone = networkResponse.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(e.request, responseClone));
+            const clone = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(e.request, clone));
           }
           return networkResponse;
         })
@@ -64,7 +60,6 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // Cache-First for static assets (images, icons, styles)
   e.respondWith(
     caches.match(e.request).then((cachedResponse) => {
       if (cachedResponse) {
@@ -77,8 +72,8 @@ self.addEventListener('fetch', (e) => {
       }
       return fetch(e.request).then((networkResponse) => {
         if (networkResponse.status === 200) {
-          const responseClone = networkResponse.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(e.request, responseClone));
+          const clone = networkResponse.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(e.request, clone));
         }
         return networkResponse;
       });

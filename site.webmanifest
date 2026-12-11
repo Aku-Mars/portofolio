@@ -1,0 +1,22 @@
+{
+  "name": "Muhamad Arifin Syam | Cloud Engineer & Web Developer",
+  "short_name": "Mars Portfolio",
+  "description": "Portofolio resmi Muhamad Arifin Syam: Cloud Engineering, Keamanan Server Linux, dan Arsitektur Web Full-Stack.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0D0D0F",
+  "theme_color": "#0D0D0F",
+  "icons": [
+    {
+      "src": "/portofolio/apple-touch-icon.png?v=5",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/portofolio/icon-512.png?v=5",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
