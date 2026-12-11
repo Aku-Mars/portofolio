@@ -1,12 +1,9 @@
-const CACHE_NAME = 'portfolio-cache-v43';
+const CACHE_NAME = 'portfolio-cache-v42';
 const ASSETS = [
   '/portofolio/',
   '/portofolio/index.html',
-  '/portofolio/css/styles.css?v=43',
-  '/portofolio/js/data.js?v=43',
-  '/portofolio/js/app.js?v=43',
-  '/portofolio/manifest.json?v=43',
-  '/portofolio/favicon.ico?v=43',
+  '/portofolio/manifest.json',
+  '/portofolio/favicon.ico',
   '/portofolio/img/icon.png',
   '/portofolio/img/ico.png',
   '/portofolio/img/Mars.jpg',
