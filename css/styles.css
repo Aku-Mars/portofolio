@@ -327,20 +327,203 @@ body.app-body {
   padding-bottom: 3.5rem;
 }
 
-/* Reveal-Once Scroll Choreography */
+/* Editorial Staggered Scroll Choreography */
 .reveal {
   opacity: 0;
-  transform: translateY(24px);
+  transform: translateY(24px) scale(0.985);
+  filter: blur(6px);
   transition:
-    opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.14s,
-    transform 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.14s;
-}
-.page-head.reveal ~ .reveal {
-  transition-delay: 0.28s;
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.08s,
+    transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.08s,
+    filter 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;
 }
 .reveal.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+/* Containers with individual staggered children stay unclipped while children choreograph */
+.page-head.reveal,
+.journey-stage.reveal,
+.bento.reveal,
+.cert-showcase.reveal,
+.stack-domains-grid.reveal,
+.contact-grid.reveal {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition: none;
+}
+
+/* 1. Section Header Cascade */
+.page-head.reveal .page-kicker {
+  opacity: 0;
+  transform: translateX(-14px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.06s, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.06s;
+}
+.page-head.reveal h2 {
+  opacity: 0;
+  transform: translateY(22px);
+  filter: blur(6px);
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.16s,
+    transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.16s,
+    filter 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.16s;
+}
+.page-head.reveal .page-sub {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.28s, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.28s;
+}
+.page-head.reveal .section-tools {
+  opacity: 0;
+  transform: translateY(14px) scale(0.97);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.34s, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.34s;
+}
+.page-head.reveal.is-visible .page-kicker,
+.page-head.reveal.is-visible h2,
+.page-head.reveal.is-visible .page-sub,
+.page-head.reveal.is-visible .section-tools {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+}
+
+/* 2. Experience Split Stagger */
+.journey-stage.reveal .journey-tab {
+  opacity: 0;
+  transform: translate(-18px, 12px);
+  filter: blur(4px);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+.journey-stage.reveal .journey-tab:nth-child(1) { transition-delay: 0.20s, 0.20s, 0.20s, 0s, 0s; }
+.journey-stage.reveal .journey-tab:nth-child(2) { transition-delay: 0.29s, 0.29s, 0.29s, 0s, 0s; }
+.journey-stage.reveal .journey-tab:nth-child(3) { transition-delay: 0.38s, 0.38s, 0.38s, 0s, 0s; }
+.journey-stage.reveal .journey-tab:nth-child(4) { transition-delay: 0.47s, 0.47s, 0.47s, 0s, 0s; }
+.journey-stage.reveal .journey-tab:nth-child(5) { transition-delay: 0.56s, 0.56s, 0.56s, 0s, 0s; }
+.journey-stage.reveal .journey-detail,
+.journey-stage.reveal .edu-card {
+  opacity: 0;
+  transform: translateX(22px) scale(0.98);
+  filter: blur(6px);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.34s,
+    transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.34s,
+    filter 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.34s;
+}
+.journey-stage.reveal.is-visible .journey-tab,
+.journey-stage.reveal.is-visible .journey-detail,
+.journey-stage.reveal.is-visible .edu-card {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+}
+
+/* 3. Projects Bento Editorial Cascade */
+.bento.reveal .bento-card {
+  opacity: 0;
+  transform: translateY(32px) scale(0.96);
+  filter: blur(6px);
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+.bento.reveal .bento-card:nth-child(1) { transition-delay: 0.20s, 0.20s, 0.20s, 0s, 0s; }
+.bento.reveal .bento-card:nth-child(2) { transition-delay: 0.31s, 0.31s, 0.31s, 0s, 0s; }
+.bento.reveal .bento-card:nth-child(3) { transition-delay: 0.42s, 0.42s, 0.42s, 0s, 0s; }
+.bento.reveal .bento-card:nth-child(4) { transition-delay: 0.53s, 0.53s, 0.53s, 0s, 0s; }
+.bento.reveal .bento-card:nth-child(5) { transition-delay: 0.64s, 0.64s, 0.64s, 0s, 0s; }
+.bento.reveal .bento-card:nth-child(6) { transition-delay: 0.75s, 0.75s, 0.75s, 0s, 0s; }
+.bento.reveal .bento-card:nth-child(n+7) { transition-delay: 0.84s, 0.84s, 0.84s, 0s, 0s; }
+.bento.reveal.is-visible .bento-card {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+}
+
+/* 4. Certificates Staggered Showcase */
+.cert-showcase.reveal .cert-menu-item {
+  opacity: 0;
+  transform: translateX(-16px);
+  filter: blur(4px);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+.cert-showcase.reveal .cert-menu-item:nth-child(1) { transition-delay: 0.20s, 0.20s, 0.20s, 0s, 0s; }
+.cert-showcase.reveal .cert-menu-item:nth-child(2) { transition-delay: 0.30s, 0.30s, 0.30s, 0s, 0s; }
+.cert-showcase.reveal .cert-menu-item:nth-child(3) { transition-delay: 0.40s, 0.40s, 0.40s, 0s, 0s; }
+.cert-showcase.reveal .cert-menu-item:nth-child(4) { transition-delay: 0.50s, 0.50s, 0.50s, 0s, 0s; }
+.cert-showcase.reveal .cert-linkedin-cta {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.58s, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.58s, border-color 0.25s ease;
+}
+.cert-showcase.reveal .cert-stage {
+  opacity: 0;
+  transform: translateY(20px) scale(0.97);
+  filter: blur(8px);
+  transition:
+    opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.34s,
+    transform 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.34s,
+    filter 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.34s;
+}
+.cert-showcase.reveal.is-visible .cert-menu-item,
+.cert-showcase.reveal.is-visible .cert-linkedin-cta,
+.cert-showcase.reveal.is-visible .cert-stage {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+}
+
+/* 5. Stack Domains Cascade */
+.stack-domains-grid.reveal .stack-domain-card {
+  opacity: 0;
+  transform: translateY(28px) scale(0.97);
+  filter: blur(6px);
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.stack-domains-grid.reveal .stack-domain-card:nth-child(1) { transition-delay: 0.20s; }
+.stack-domains-grid.reveal .stack-domain-card:nth-child(2) { transition-delay: 0.32s; }
+.stack-domains-grid.reveal .stack-domain-card:nth-child(3) { transition-delay: 0.44s; }
+.stack-domains-grid.reveal .stack-domain-card:nth-child(4) { transition-delay: 0.56s; }
+.stack-domains-grid.reveal.is-visible .stack-domain-card {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+}
+
+/* 6. Contact & CV Stagger */
+.contact-grid.reveal .contact-card {
+  opacity: 0;
+  transform: translateY(26px) scale(0.975);
+  filter: blur(6px);
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.contact-grid.reveal .contact-card:nth-child(1) { transition-delay: 0.20s; }
+.contact-grid.reveal .contact-card:nth-child(2) { transition-delay: 0.36s; }
+.contact-grid.reveal.is-visible .contact-card {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
 }
 
 /* Desktop Vertical Scroll-Spy Rail */
@@ -1799,7 +1982,7 @@ body.app-body {
 
 @media (prefers-reduced-motion: reduce) {
   .intro-curtain { display: none !important; }
-  .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .reveal, .reveal * { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
   .cli-row-enter { opacity: 1 !important; transform: none !important; animation: none !important; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }

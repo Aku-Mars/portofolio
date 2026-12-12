@@ -842,7 +842,7 @@
         if (entry.isIntersecting) {
           entry.target.classList.add('is-visible');
           revealObserver.unobserve(entry.target);
-          setTimeout(() => entry.target.classList.remove('reveal', 'is-visible'), 1350);
+          setTimeout(() => entry.target.classList.remove('reveal', 'is-visible'), 1850);
         }
       });
     }, { root: stage, rootMargin: '0px 0px -80px 0px', threshold: 0.12 });
