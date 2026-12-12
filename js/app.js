@@ -844,7 +844,7 @@
           revealObserver.unobserve(entry.target);
         }
       });
-    }, { root: stage, rootMargin: '0px 0px -60px 0px', threshold: 0.08 });
+    }, { root: stage, rootMargin: '0px 0px -80px 0px', threshold: 0.12 });
     els.forEach(el => revealObserver.observe(el));
   }
 

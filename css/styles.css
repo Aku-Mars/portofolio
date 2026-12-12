@@ -330,8 +330,13 @@ body.app-body {
 /* Reveal-Once Scroll Choreography */
 .reveal {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(24px);
+  transition:
+    opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.14s,
+    transform 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.14s;
+}
+.page-head.reveal ~ .reveal {
+  transition-delay: 0.28s;
 }
 .reveal.is-visible {
   opacity: 1;
