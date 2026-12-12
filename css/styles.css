@@ -869,7 +869,8 @@ body.app-body {
 .cli-row-muted { color: var(--dim); font-size: 0.74rem; margin-top: 0.15rem; }
 
 /* 02 EXPERIENCE & EDUCATION */
-.journey-stage {
+.journey-stage:not(.reveal),
+.journey-stage.is-swapping {
   transition: opacity 0.16s ease, transform 0.16s ease;
 }
 .journey-stage.is-swapping {
@@ -1015,6 +1016,9 @@ body.app-body {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
+}
+.bento:not(.reveal),
+.bento.is-swapping {
   transition: opacity 0.16s ease, transform 0.16s ease;
 }
 .bento.is-two-col {
