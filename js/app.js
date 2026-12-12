@@ -50,7 +50,7 @@
       projKicker: '03 / KARYA PRODUKSI',
       projTitle: 'Proyek & Studi Kasus',
       projSub: 'Klik kartu proyek untuk meninjau tantangan teknis, pendekatan arsitektur, dan dampak nyata.',
-      filters: { featured: 'Unggulan', all: 'Semua (9)', cloud: 'Cloud & Security', web: 'Web', automation: 'Otomasi' },
+      filters: { featured: 'Unggulan', all: 'Semua (10)', cloud: 'Cloud & Security', web: 'Web', automation: 'Otomasi' },
       certKicker: '04 / KREDENSIAL TERVERIFIKASI',
       certTitle: 'Sertifikat Pilihan',
       certSub: 'Sertifikasi kompetensi teknis terverifikasi di bidang infrastruktur cloud, jaringan, dan rekayasa perangkat lunak. Pilih item di kiri untuk melihat pratinjau penuh.',
@@ -113,7 +113,7 @@
       projKicker: '03 / SELECTED ENGINEERING WORK',
       projTitle: 'Projects & Case Studies',
       projSub: 'Select any project card to inspect the technical challenge, architecture approach, and measurable impact.',
-      filters: { featured: 'Featured', all: 'All (9)', cloud: 'Cloud & Security', web: 'Web', automation: 'Automation' },
+      filters: { featured: 'Featured', all: 'All (10)', cloud: 'Cloud & Security', web: 'Web', automation: 'Automation' },
       certKicker: '04 / VERIFIED CREDENTIALS',
       certTitle: 'Featured Certificates',
       certSub: 'Selected verified technical competency certifications across cloud infrastructure, networking, and software engineering. Choose an entry on the left to inspect the full credential.',
@@ -888,13 +888,23 @@
     document.getElementById('modalSolution').textContent = proj.solution[lang];
     document.getElementById('modalImpact').textContent = proj.impact[lang];
     document.getElementById('modalStack').innerHTML = proj.stack.map(s => `<span class="mono chip">${esc(s)}</span>`).join('');
-    document.getElementById('modalLinks').innerHTML = (proj.links || []).map(l => `
+    const linksEl = document.getElementById('modalLinks');
+    const linksList = proj.links || [];
+    linksEl.innerHTML = linksList.map(l => `
       <a href="${esc(l.url)}" ${l.url.startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : ''} class="btn-primary">${esc(l.label[lang])} ${svgIcon('external', 14)}</a>
     `).join('');
+    linksEl.hidden = linksList.length === 0;
     const m = document.getElementById('detailModal');
     m.hidden = false;
     m.setAttribute('aria-hidden', 'false');
-    requestAnimationFrame(() => m.classList.add('is-open'));
+    m.scrollTop = 0;
+    const card = m.querySelector('.modal-card');
+    if (card) card.scrollTop = 0;
+    requestAnimationFrame(() => {
+      m.classList.add('is-open');
+      m.scrollTop = 0;
+      if (card) card.scrollTop = 0;
+    });
   }
 
   function openCertModal(idx) {
@@ -911,14 +921,23 @@
     document.getElementById('modalSummary').textContent = `${cert.summary[lang]} (${cert.date[lang]} · ID: ${cert.credentialId})`;
     document.getElementById('modalGrid').hidden = true;
     document.getElementById('modalStack').innerHTML = '';
-    document.getElementById('modalLinks').innerHTML = `
+    const linksEl = document.getElementById('modalLinks');
+    linksEl.hidden = false;
+    linksEl.innerHTML = `
       <a href="${esc(cert.verifyUrl)}" target="_blank" rel="noopener noreferrer" class="btn-primary">${esc(tr.certVerify)} ${svgIcon('external', 14)}</a>
       <a href="${esc(D.profile.linkedinCertsUrl)}" target="_blank" rel="noopener noreferrer" class="btn-secondary">LinkedIn ${svgIcon('external', 14)}</a>
     `;
     const m = document.getElementById('detailModal');
     m.hidden = false;
     m.setAttribute('aria-hidden', 'false');
-    requestAnimationFrame(() => m.classList.add('is-open'));
+    m.scrollTop = 0;
+    const card = m.querySelector('.modal-card');
+    if (card) card.scrollTop = 0;
+    requestAnimationFrame(() => {
+      m.classList.add('is-open');
+      m.scrollTop = 0;
+      if (card) card.scrollTop = 0;
+    });
   }
 
   function closeDetailModal() {

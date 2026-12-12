@@ -26,7 +26,7 @@ window.MarsTerminal = (function () {
         { type: 'section', title: isId ? 'DAFTAR PERINTAH' : 'AVAILABLE COMMANDS', meta: 'id-vps' },
         { type: 'cmd', cmd: 'whoami', desc: isId ? 'Ringkasan profil & spesialisasi' : 'Engineer profile summary' },
         { type: 'cmd', cmd: 'edu', desc: isId ? 'Riwayat pendidikan & predikat Cum Laude' : 'Education & Cum Laude honors' },
-        { type: 'cmd', cmd: 'ls projects', desc: isId ? 'Tampilkan seluruh 9 proyek produksi' : 'List all 9 production projects' },
+        { type: 'cmd', cmd: 'ls projects', desc: isId ? 'Tampilkan seluruh 10 proyek produksi' : 'List all 10 production projects' },
         { type: 'cmd', cmd: 'cat <id>', desc: isId ? 'Detail & dampak proyek (mis. cat flowra)' : 'Inspect project & impact (e.g. cat flowra)' },
         { type: 'cmd', cmd: 'open <id>', desc: isId ? 'Buka modal studi kasus proyek' : 'Open project case-study modal' },
         { type: 'cmd', cmd: 'certs', desc: isId ? 'Lihat seluruh daftar sertifikasi terverifikasi' : 'List all verified certifications' },

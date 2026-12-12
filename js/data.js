@@ -73,8 +73,9 @@
       category: 'web',
       featured: true,
       title: 'Acaris Platform',
-      image: a('img/acaris.png'),
+      image: a('img/acaris.png?v=14'),
       links: [
+        { label: { id: 'Buka ACARIS', en: 'Open ACARIS' }, url: 'https://acaris.my.id/' },
         { label: { id: 'Lihat GitHub', en: 'View GitHub' }, url: 'https://github.com/Acaris-App' },
         { label: { id: 'Unduh APK', en: 'Download APK' }, url: 'https://marsy.my.id/apk/Acaris_S.apk' }
       ],
@@ -123,30 +124,30 @@
       stack: ['Next.js', 'Express', 'SQLite', 'Baileys', 'PM2']
     },
     {
-      id: 'monitoring',
+      id: 'soc',
       num: '04',
       category: 'cloud',
       featured: true,
-      title: 'Host Monitoring & Sentinel SOC',
-      image: a('img/monitoring.png'),
-      links: [{ label: { id: 'Buka Dashboard', en: 'Open Dashboard' }, url: 'https://marsy.my.id/monitoring' }],
+      title: 'Sentinel SOC',
+      image: a('img/soc.jpg'),
+      links: [],
       summary: {
-        id: 'Pemantauan status host real-time, waktu respons layanan, dan panel pertahanan server berlapis CrowdSec, Fail2ban, dan UFW.',
-        en: 'Real-time host availability monitoring, latency tracking, and layered server defense with CrowdSec, Fail2ban, and UFW.'
+        id: 'Konsol operasi keamanan terpadu untuk telemetri host real-time, deteksi intrusi CrowdSec, sinkronisasi blokir IP Apache/UFW, dan audit log dengan 2FA TOTP.',
+        en: 'Unified security operations console for real-time host telemetry, CrowdSec intrusion detection, Apache/UFW IP ban sync, and TOTP 2FA-protected audit logs.'
       },
       problem: {
-        id: 'Gangguan layanan dan pemindaian berbahaya di server perlu terdeteksi serta diblokir otomatis sebelum berdampak ke produksi.',
-        en: 'Service downtime and malicious server probes needed automated detection and instant mitigation.'
+        id: 'Pemindaian berbahaya, brute-force SSH/auth, dan pemantauan kondisi server sebelumnya tersebar di log terminal terpisah tanpa kontrol terpusat.',
+        en: 'Malicious scans, SSH/auth brute-force attempts, and server health checks were previously scattered across raw terminal logs without centralized control.'
       },
       solution: {
-        id: 'Membangun daemon pemantau berkala, panel konsol TOTP 2FA, serta sinkronisasi blokir IP ke firewall.',
-        en: 'Built a lightweight monitoring daemon, TOTP 2FA operations console, and automated firewall IP ban sync.'
+        id: 'Merancang panel FastAPI + SSE real-time yang dilindungi Argon2id dan TOTP 2FA, terintegrasi langsung dengan CrowdSec, Fail2ban, dan denylist firewall.',
+        en: 'Engineered a FastAPI + real-time SSE console secured with Argon2id and TOTP 2FA, integrated directly with CrowdSec, Fail2ban, and firewall denylists.'
       },
       impact: {
-        id: 'Memblokir ratusan IP pemindai berbahaya secara otomatis setiap minggu dan menjaga visibilitas kesehatan seluruh layanan secara real-time.',
-        en: 'Automatically mitigates hundreds of malicious probing IPs weekly while maintaining real-time visibility across all hosted services.'
+        id: 'Memblokir ratusan IP pemindai berbahaya secara otomatis setiap minggu sambil menjaga visibilitas penuh telemetri server, layanan, dan jejak audit.',
+        en: 'Automatically mitigates hundreds of malicious probing IPs weekly while maintaining full visibility over server telemetry, services, and immutable audit trails.'
       },
-      stack: ['Python', 'FastAPI', 'Node.js', 'CrowdSec', 'Fail2ban']
+      stack: ['Python', 'FastAPI', 'SSE', 'CrowdSec', 'Fail2ban', 'Argon2id']
     },
     {
       id: 'jawari',
@@ -203,7 +204,7 @@
     {
       id: 'marsstore',
       num: '07',
-      category: 'cloud',
+      category: 'web',
       featured: false,
       title: 'Mars Store',
       image: a('img/shop.png'),
@@ -277,6 +278,32 @@
         en: 'Significantly cuts browser layout jank on massive conversation threads and is open-sourced on GitHub for developers.'
       },
       stack: ['JavaScript', 'Chrome Extension API', 'DOM']
+    },
+    {
+      id: 'monitoring',
+      num: '10',
+      category: 'cloud',
+      featured: false,
+      title: 'Host Monitoring',
+      image: a('img/monitoring.png'),
+      links: [{ label: { id: 'Buka Dashboard', en: 'Open Dashboard' }, url: 'https://marsy.my.id/monitoring' }],
+      summary: {
+        id: 'Pemantauan status host dan latensi endpoint layanan secara real-time dengan riwayat waktu respons serta notifikasi alert otomatis.',
+        en: 'Real-time host uptime and endpoint latency monitoring with response-time history and automated alert notifications.'
+      },
+      problem: {
+        id: 'Gangguan layanan atau lonjakan latensi pada domain produksi perlu terdeteksi cepat sebelum dikeluhkan pengguna.',
+        en: 'Service downtime or latency spikes across production domains needed instant detection before affecting end users.'
+      },
+      solution: {
+        id: 'Membangun daemon probe berkala dengan penyimpanan metrik ringan dan grafik riwayat waktu respons interaktif.',
+        en: 'Built a lightweight periodic probe daemon with compact metric storage and interactive response-time history charts.'
+      },
+      impact: {
+        id: 'Menjaga visibilitas uptime dan latensi seluruh layanan produksi setiap detik dalam satu dashboard terpusat.',
+        en: 'Maintains second-by-second uptime and latency visibility across all production services in one centralized dashboard.'
+      },
+      stack: ['Node.js', 'PHP', 'Chart.js', 'Discord Webhook']
     }
   ],
 
