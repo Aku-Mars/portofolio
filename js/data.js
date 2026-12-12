@@ -233,7 +233,7 @@
       category: 'web',
       featured: false,
       title: 'Mars Shortlink',
-      image: a('img/name.png'),
+      image: a('img/shortlink.jpg?v=15'),
       links: [{ label: { id: 'Buka Aplikasi', en: 'Open App' }, url: 'https://marsy.my.id/shortlink' }],
       summary: {
         id: 'Aplikasi pemendek URL privat lengkap dengan autentikasi, kode kustom, generator QR, dan statistik klik.',
